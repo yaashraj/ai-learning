@@ -39,5 +39,4 @@ valid=ChatRequest(
     max_token=8
 )
 
-print(valid)
-    
+print(valid)    

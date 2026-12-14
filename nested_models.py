@@ -31,3 +31,37 @@ print(data)
 
 json_data=valid.model_dump_json()
 print(json_data)
+
+
+
+
+class Product(BaseModel):
+    name:str
+    price:int
+
+class Customer(BaseModel):
+    name:str
+    email:str
+    
+class Order(BaseModel):
+    customer:Customer
+    product:Product
+    quantity:int
+
+valid_order=Order(
+    customer={
+        "name":"Yash",
+        "email":"yash@gmail.com"
+    },
+    
+    product={
+        "name":"Laptop",
+        "price":50000
+    },
+    
+    quantity=10
+)
+
+print(valid_order)
+print(valid_order.model_dump())
+print(valid_order.model_dump_json())
